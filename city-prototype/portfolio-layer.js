@@ -1,3 +1,4 @@
+import { addPortfolioLink } from '../portfolio-pdf.js';
 import { createViewerUI } from './viewer-ui.js';
 const A='../assets/';
 const VIDEO_BASE_URL=(window.INNER_CITY_MEDIA_CONFIG?.r2PublicBaseUrl||'').trim().replace(/\/+$/,'');
@@ -19,7 +20,7 @@ room.innerHTML = `
       <h2 id="viewer-title"></h2>
       <p class="eyebrow viewer-location"></p>
     </div>
-    <button type="button" class="close">← Back to space</button>
+    <div class="viewer-nav"><button type="button" class="close">← Back to space</button><a class="portfolio-pdf" data-portfolio-pdf href="https://pub-884e290f6d3a4d8393df8e7f09c24dcc.r2.dev/portfolios/v2/photography-portfolio.pdf" target="_blank" rel="noopener" aria-label="Portfolio PDF (opens in a new tab)">PORTFOLIO PDF <span aria-hidden="true">↗</span></a></div>
   </header>
   <video playsinline preload="metadata"></video>
   <div class="controls" aria-label="Playback controls">
@@ -41,6 +42,7 @@ room.innerHTML = `
     <div class="exhibition-description"></div>
   </section>
   <div class="gallery"></div>`;
+addPortfolioLink(room);
 document.body.append(room);
 const viewer = createViewerUI(room, entry);
 let selected=null,mediaGeneration=0,dragging=false,metadataReady=false,activeMediaUrl='';

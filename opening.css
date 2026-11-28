@@ -92,3 +92,20 @@ body[data-opening="entering"] .opening{opacity:0}
   #city,.opening,.opening-veil,.opening-title,.opening-actions button{transition:none;transform:none}
   .opening-veil::after,.opening-title h1,.opening-title p,body[data-opening="ready"] #opening-enter{animation:none}
 }
+
+/* Keep the direct portfolio route available while the city is loading. */
+.opening-links{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:8px}
+.opening-actions .portfolio-pdf{
+  display:inline-flex;align-items:center;justify-content:center;gap:.65em;vertical-align:middle;
+  box-sizing:border-box;min-height:46px;padding:12px 20px;
+  border:1px solid #bda98d99;background:#0d1721e8;color:#f1e3cc;
+  letter-spacing:.16em;text-decoration:none;white-space:nowrap;
+}
+.opening-actions .portfolio-pdf:hover{background:#dcc3a0;color:#151d25}
+.opening-actions .portfolio-pdf:focus-visible{outline:1px solid #e6d2ae;outline-offset:4px}
+@media(max-width:420px){
+  .opening-actions .portfolio-pdf,.opening-actions button{padding-inline:10px;letter-spacing:.08em}
+}
+@media(max-width:340px){
+  .opening-actions .portfolio-pdf,.opening-actions button{margin-block:3px}
+}

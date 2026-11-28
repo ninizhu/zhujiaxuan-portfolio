@@ -1,3 +1,4 @@
+import { addPortfolioLink } from '../portfolio-pdf.js';
 export function createViewerUI(room, entry) {
   const artwork = document.createElement('section');
   artwork.className = 'lightbox3 viewer artwork-viewer';
@@ -8,7 +9,7 @@ export function createViewerUI(room, entry) {
   artwork.innerHTML = `
     <header class="viewer-bar">
       <div><p class="viewer-brand">INNER CITY / ARTWORK VIEWER</p><h2 id="artwork-title"></h2></div>
-      <button type="button" class="viewer-back">← Exhibition index</button>
+      <div class="viewer-nav"><button type="button" class="viewer-back">← Exhibition index</button><a class="portfolio-pdf" data-portfolio-pdf href="https://pub-884e290f6d3a4d8393df8e7f09c24dcc.r2.dev/portfolios/v2/photography-portfolio.pdf" target="_blank" rel="noopener" aria-label="Portfolio PDF (opens in a new tab)">PORTFOLIO PDF <span aria-hidden="true">↗</span></a></div>
     </header>
     <div class="artwork-stage"><img alt="" draggable="false"></div>
     <footer class="artwork-tools">
@@ -24,6 +25,7 @@ export function createViewerUI(room, entry) {
         <button type="button" class="artwork-fullscreen">Fullscreen</button>
       </div>
     </footer>`;
+  addPortfolioLink(artwork);
   document.body.append(artwork);
   const stage = artwork.querySelector('.artwork-stage');
   const image = stage.querySelector('img');
@@ -192,7 +194,7 @@ export function createViewerUI(room, entry) {
       return;
     }
     if (event.key === 'Tab') {
-      const focusable = [...top.querySelectorAll('button:not(:disabled),input:not(:disabled)')]
+      const focusable = [...top.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href]')]
         .filter(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
       const first = focusable[0], last = focusable.at(-1);
       const active = document.activeElement;
